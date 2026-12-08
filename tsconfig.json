@@ -25,8 +25,7 @@
       "@/*": ["./*"],
       "@/db": ["./db"],
       "@/app.config": ["./app.config"],
-      "@/lib": ["./lib"],
-      "@autotracer/runtime": ["./lib/autotracer-runtime"]
+      "@/lib": ["./lib"]
     }
   },
   "include": [

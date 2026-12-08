@@ -3,7 +3,7 @@ import "server-only";
 import { getUser } from "@/lib/auth";
 import { z } from "zod";
 
-export interface AdminUserActionContext {
+interface AdminUserActionContext {
   actor: {
     id: string;
     role?: string | null;

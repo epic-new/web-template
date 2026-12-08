@@ -191,8 +191,3 @@ export const throwAuthError = (
   }
   return error;
 };
-
-// Type guard to check if error is AuthError
-export const isAuthError = (error: unknown): error is AuthError => {
-  return error instanceof AuthError;
-};

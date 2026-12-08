@@ -16,7 +16,6 @@ import { useAddRow } from "./behaviors/add-row/use-add-row.hook";
 import { useEditRow } from "./behaviors/edit-row/use-edit-row.hook";
 import { useDeleteRow } from "./behaviors/delete-row/use-delete-row.hook";
 
-import type { TableRow } from "./state";
 import type { DataTableColumn } from "./table-features";
 
 export function TableViewContent({

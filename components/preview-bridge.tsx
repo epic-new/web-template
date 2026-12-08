@@ -99,7 +99,7 @@ type HostMessage =
  * Unset, only a local workspace is trusted, so a fresh checkout still works
  * and a deployed app framed by a stranger stays silent.
  */
-export function isAllowedHost(origin: string): boolean {
+function isAllowedHost(origin: string): boolean {
   const configured = (process.env.NEXT_PUBLIC_PREVIEW_HOST_ORIGIN ?? '')
     .split(',')
     .map((entry) => entry.trim())
