@@ -155,15 +155,25 @@ function parseHostMessage(data: unknown): HostMessage | null {
     const path = (message.payload as { path?: unknown } | undefined)?.path;
     // A path on this origin, and nothing else. `//evil.example` and `/\evil`
     // both start with a slash and both leave this origin — which would hand the
-    // workspace's preview pane to a page nobody here controls.
+    // workspace's preview pane to a page nobody here controls. So does
+    // `/\t/evil.example`: URL parsing drops tabs and newlines, and reads a
+    // backslash as a slash, so neither may appear anywhere in the path.
     if (typeof path !== 'string') return null;
-    if (!path.startsWith('/') || path.startsWith('//') || path.startsWith('/\\')) {
+    if (!path.startsWith('/') || path.startsWith('//') || hasUrlUnsafeChar(path)) {
       return null;
     }
     return { type: 'host:navigate', requestId: message.requestId, path };
   }
 
   return null;
+}
+
+function hasUrlUnsafeChar(path: string): boolean {
+  for (const char of path) {
+    const code = char.charCodeAt(0);
+    if (char === '\\' || code < 0x20 || code === 0x7f) return true;
+  }
+  return false;
 }
 
 function readState(): PreviewState {
