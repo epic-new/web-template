@@ -62,12 +62,18 @@ export function findUserInSnapshot(
   return null;
 }
 
+// SQLite's LIKE, which the server search uses, folds case for ASCII only;
+// folding the same way keeps the optimistic list matching the server's.
+function foldAsciiCase(value: string): string {
+  return value.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
+}
+
 function userMatchesList(user: User, params: ListUsersParams): boolean {
   if (params.roleFilter && user.role !== params.roleFilter) return false;
-  const search = params.search.trim().toLocaleLowerCase();
+  const search = foldAsciiCase(params.search.trim());
   return !search ||
-    user.email.toLocaleLowerCase().includes(search) ||
-    (user.name ?? "").toLocaleLowerCase().includes(search);
+    foldAsciiCase(user.email).includes(search) ||
+    foldAsciiCase(user.name ?? "").includes(search);
 }
 
 export function addUserToMatchingLists(

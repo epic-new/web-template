@@ -329,10 +329,11 @@ export default function ButtonPage() {
           <ComponentPreview
             title="As Link (using buttonVariants)"
             code={`// buttonVariants is a CLIENT-ONLY export — only call it inside a
-// Client Component ('use client'). In a Server Component, use
-// <Button nativeButton={false} render={<Link href="..." />}>…</Button>
-// instead, or it
+// Client Component ('use client'). In a Server Component, move the link
+// into a small Client Component that calls it; calling it on the server
 // throws "Attempted to call buttonVariants() from the server" at render.
+// Style a link this way rather than rendering it through <Button>, so it
+// keeps link semantics.
 <a href="#" className={buttonVariants({ variant: "outline" })}>
   <Download />
   Download

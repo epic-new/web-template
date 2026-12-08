@@ -415,7 +415,7 @@ export default function HoverCardPage() {
           <ComponentPreview
             title="Link Preview"
             code={`<HoverCard>
-  <HoverCardTrigger href="#" className="text-primary underline">
+  <HoverCardTrigger href="/styleguide" className="text-primary underline">
     Read the documentation
   </HoverCardTrigger>
   <HoverCardContent>
@@ -430,9 +430,8 @@ export default function HoverCardPage() {
           >
             <HoverCard>
               <HoverCardTrigger
-                href="#"
+                href="/styleguide"
                 className="text-primary underline"
-                onClick={(e) => e.preventDefault()}
               >
                 Read the documentation
               </HoverCardTrigger>
