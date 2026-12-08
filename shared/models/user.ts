@@ -9,6 +9,7 @@ import {
   desc,
   eq,
   like,
+  or,
   sql,
   type SQL,
 } from "drizzle-orm";
@@ -16,7 +17,8 @@ import {
 export type UserRecord = typeof user.$inferSelect;
 export type NewUserRecord = typeof user.$inferInsert;
 
-export type UserSearchField = "email" | "name";
+/** "any" matches the email or the name. */
+export type UserSearchField = "email" | "name" | "any";
 export type UserSearchOperator = "contains" | "starts_with" | "ends_with";
 export type UserSortField = "email" | "name" | "role" | "createdAt" | "updatedAt";
 
@@ -78,14 +80,18 @@ export class UserModel {
     const conditions: SQL[] = [];
 
     if (options.searchValue) {
-      const column = options.searchField === "name" ? user.name : user.email;
       const pattern =
         options.searchOperator === "starts_with"
           ? `${options.searchValue}%`
           : options.searchOperator === "ends_with"
             ? `%${options.searchValue}`
             : `%${options.searchValue}%`;
-      conditions.push(like(column, pattern));
+      if (options.searchField === "any") {
+        conditions.push(or(like(user.email, pattern), like(user.name, pattern))!);
+      } else {
+        const column = options.searchField === "name" ? user.name : user.email;
+        conditions.push(like(column, pattern));
+      }
     }
 
     if (options.role) conditions.push(eq(user.role, options.role));

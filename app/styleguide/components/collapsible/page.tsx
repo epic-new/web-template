@@ -261,11 +261,11 @@ export default function CollapsiblePage() {
             <PropsTable
               props={[
                 {
-                  name: 'asChild',
-                  type: 'boolean',
-                  default: 'false',
+                  name: 'render',
+                  type: 'ReactElement | function',
+                  default: '-',
                   description:
-                    'Merges props onto child element instead of rendering a button.',
+                    'Renders the trigger as another element, such as render={<Button />}, instead of a plain button.',
                 },
               ]}
             />

@@ -87,7 +87,7 @@ describe("UserModel", () => {
         {
           id: "member",
           email: "member@example.com",
-          name: "Member",
+          name: "Jordan Lee",
           emailVerified: true,
           role: "user",
           createdAt: now,
@@ -107,6 +107,14 @@ describe("UserModel", () => {
       searchField: "email",
       searchOperator: "contains",
       role: "user",
+      limit: 10,
+      offset: 0,
+      sortDirection: "asc",
+    })).resolves.toMatchObject({ total: 1, users: [{ id: "member" }] });
+    // "jordan" is only in the name; "any" searches names as well as emails.
+    await expect(UserModel.list({
+      searchValue: "jordan",
+      searchField: "any",
       limit: 10,
       offset: 0,
       sortDirection: "asc",

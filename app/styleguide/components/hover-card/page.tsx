@@ -415,10 +415,8 @@ export default function HoverCardPage() {
           <ComponentPreview
             title="Link Preview"
             code={`<HoverCard>
-  <HoverCardTrigger>
-    <a href="#" className="text-primary underline">
-      Read the documentation
-    </a>
+  <HoverCardTrigger href="/styleguide" className="text-primary underline">
+    Read the documentation
   </HoverCardTrigger>
   <HoverCardContent>
     <div className="space-y-2">
@@ -431,10 +429,11 @@ export default function HoverCardPage() {
 </HoverCard>`}
           >
             <HoverCard>
-              <HoverCardTrigger>
-                <a href="#" className="text-primary underline" onClick={(e) => e.preventDefault()}>
-                  Read the documentation
-                </a>
+              <HoverCardTrigger
+                href="/styleguide"
+                className="text-primary underline"
+              >
+                Read the documentation
               </HoverCardTrigger>
               <HoverCardContent>
                 <div className="space-y-2">

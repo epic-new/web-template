@@ -62,10 +62,19 @@ export function findUserInSnapshot(
   return null;
 }
 
+// SQLite's LIKE, which the server search uses, folds case for ASCII only, so
+// this does too. LIKE also reads `%` and `_` as wildcards; a search holding
+// them can differ here until the refetch settles the list.
+function foldAsciiCase(value: string): string {
+  return value.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
+}
+
 function userMatchesList(user: User, params: ListUsersParams): boolean {
   if (params.roleFilter && user.role !== params.roleFilter) return false;
-  const search = params.search.trim().toLocaleLowerCase();
-  return !search || user.email.toLocaleLowerCase().includes(search);
+  const search = foldAsciiCase(params.search.trim());
+  return !search ||
+    foldAsciiCase(user.email).includes(search) ||
+    foldAsciiCase(user.name ?? "").includes(search);
 }
 
 export function addUserToMatchingLists(
