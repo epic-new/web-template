@@ -8,6 +8,7 @@ import {
 import {
   DatabasePolicy,
   type DatabaseActor,
+  type DatabaseInspectionContext,
 } from "@/shared/policies/database.policy";
 import { z } from "zod";
 
@@ -43,8 +44,8 @@ export class ViewTable {
     input: ViewTableInput;
   }): Promise<ViewTableResult> {
     const actor = actorSchema.parse(command.actor);
-    this.authorize(actor, []);
     const input = inputSchema.parse(command.input);
+    this.authorize(actor, [], { tableName: input.tableName });
     const metadata = DatabaseTableModel.metadata(input.tableName);
     if (!metadata) throw new Error(`Table "${input.tableName}" not found`);
 
@@ -67,9 +68,13 @@ export class ViewTable {
   private static authorize(
     actor: DatabaseActor,
     records: readonly DatabaseRowRecord[],
+    context: DatabaseInspectionContext,
   ): void {
     if (!DatabasePolicy.inspect(actor, records)) {
       throw new Error("Forbidden - admin role required");
+    }
+    if (!DatabasePolicy.inspect(actor, records, context)) {
+      throw new Error(`Forbidden - "${context.tableName}" holds credentials`);
     }
   }
 }

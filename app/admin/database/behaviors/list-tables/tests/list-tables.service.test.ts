@@ -23,6 +23,9 @@ describe("ListTables", () => {
     });
 
     expect(result).toContainEqual({ name: "user", rowCount: 1 });
+    for (const secret of ["session", "account", "verification", "rate_limit"]) {
+      expect(result.map((table) => table.name)).not.toContain(secret);
+    }
   });
 
   it("rejects a non-administrator", async () => {
