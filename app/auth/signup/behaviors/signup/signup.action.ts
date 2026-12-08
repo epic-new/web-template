@@ -3,7 +3,9 @@
 import { HOME_URL } from "@/app.config";
 import { auth, getUser } from "@/lib/auth";
 import { authErrorHandler, throwAuthError } from "@/lib/auth/error";
+import { allowAuthAttempt, TOO_MANY_ATTEMPTS } from "@/lib/auth/rate-limit";
 import { safeRedirectPath } from "@/lib/auth/redirect";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -62,6 +64,10 @@ export async function signup(
   }
 
   const { email, password } = parsed.data;
+
+  if (!(await allowAuthAttempt("sign-up", await headers()))) {
+    return { error: TOO_MANY_ATTEMPTS };
+  }
 
   const result = await auth.api
     .signUpEmail({

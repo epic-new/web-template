@@ -70,3 +70,16 @@ export const verification = sqliteTable("verification", {
 
 export type InsertVerification = typeof verification.$inferInsert;
 export type SelectVerification = typeof verification.$inferSelect;
+
+// Auth request counters. Better Auth's /api/auth limiter keeps them here
+// (rateLimit.storage: "database"), so every server instance shares one count,
+// and so do the sign-in and sign-up actions (lib/auth/rate-limit.ts).
+export const rateLimit = sqliteTable("rate_limit", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  count: integer("count").notNull(),
+  lastRequest: integer("last_request").notNull(),
+});
+
+export type InsertRateLimit = typeof rateLimit.$inferInsert;
+export type SelectRateLimit = typeof rateLimit.$inferSelect;
