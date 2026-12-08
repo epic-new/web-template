@@ -47,6 +47,8 @@ export async function changeAdminPassword(
       adminUser.id,
       await ctx.password.hash(input.newPassword),
     );
+    // A rotated password should also end whatever sessions the old one let in.
+    await ctx.internalAdapter.deleteUserSessions(adminUser.id);
 
     return { success: true };
   } catch (error: unknown) {

@@ -48,11 +48,10 @@ export async function signIn(
   const { email, password } = parsed.data;
   const requestHeaders = await headers();
 
-  if (!(await allowAuthAttempt("sign-in", requestHeaders, email))) {
-    return { error: TOO_MANY_ATTEMPTS };
-  }
-
   try {
+    if (!(await allowAuthAttempt("sign-in", requestHeaders, email))) {
+      return { error: TOO_MANY_ATTEMPTS };
+    }
     await auth.api.signInEmail({
       headers: requestHeaders,
       body: {

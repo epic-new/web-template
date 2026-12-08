@@ -65,9 +65,10 @@ export async function signup(
 
   const { email, password } = parsed.data;
 
-  if (!(await allowAuthAttempt("sign-up", await headers()))) {
-    return { error: TOO_MANY_ATTEMPTS };
-  }
+  const allowed = await allowAuthAttempt("sign-up", await headers())
+    .catch((error) => ({ error: authErrorHandler(error).message }));
+  if (typeof allowed === "object") return allowed;
+  if (!allowed) return { error: TOO_MANY_ATTEMPTS };
 
   const result = await auth.api
     .signUpEmail({

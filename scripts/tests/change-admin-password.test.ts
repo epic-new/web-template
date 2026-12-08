@@ -4,7 +4,7 @@ import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { auth } from "@/lib/auth";
 import { verifyCredentials } from "@/lib/auth/credentials";
-import { PreDB } from "@/lib/db-test";
+import { PostDB, PreDB } from "@/lib/db-test";
 import { eq } from "drizzle-orm";
 import { changeAdminPassword } from "../change-admin-password";
 
@@ -33,6 +33,8 @@ describe("changeAdminPassword", () => {
     expect(result).toEqual({ success: true });
     expect(await verifyCredentials(adminId, "new-password-1")).toBe(true);
     expect(await verifyCredentials(adminId, "old-password-1")).toBe(false);
+    // Signing up signed the admin in; rotating the password signs them out.
+    await PostDB(db, schema, { session: [] });
   });
 
   it("refuses a wrong old password and keeps the current one", async () => {

@@ -32,6 +32,7 @@ describe("signup action scenarios", () => {
     await PreDB(db, schema, { user: [], account: [], session: [] });
     vi.mocked(getUser).mockResolvedValue({ user: null } as never);
     vi.mocked(redirect).mockReset();
+    vi.mocked(headers).mockResolvedValue(new Headers() as never);
   });
 
   it("creates the account and redirects", async () => {

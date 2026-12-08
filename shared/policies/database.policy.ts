@@ -24,6 +24,8 @@ const sensitiveTables = new Set([
   "accounts",
   "verification",
   "verifications",
+  "rate_limit",
+  "auth_attempt",
 ]);
 // Rows that are credentials: session tokens, password hashes, magic-link and
 // verification tokens, and the auth rate-limit counters. An admin reading
@@ -37,6 +39,7 @@ const secretTables = new Set([
   "verification",
   "verifications",
   "rate_limit",
+  "auth_attempt",
 ]);
 
 function normalizeTableName(tableName: string): string {

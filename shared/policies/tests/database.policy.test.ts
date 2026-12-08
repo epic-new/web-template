@@ -9,7 +9,7 @@ describe("DatabasePolicy", () => {
     expect(DatabasePolicy.inspect(actor, [])).toBe(true);
   });
 
-  it.each(["session", "account", "verification", "rate_limit", " Verification "])(
+  it.each(["session", "account", "verification", "rate_limit", "auth_attempt", " Verification "])(
     "denies reading the %s table, which holds credentials",
     (tableName) => {
       expect(DatabasePolicy.inspect({ id: "admin", role: "admin" }, [], { tableName }))
@@ -33,7 +33,7 @@ describe("DatabasePolicy", () => {
     },
   );
 
-  it.each(["user", "session", "account", "verification"])(
+  it.each(["user", "session", "account", "verification", "rate_limit", "auth_attempt"])(
     "denies generic writes to the sensitive %s table",
     (tableName) => {
       expect(DatabasePolicy.modify(
