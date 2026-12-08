@@ -6,7 +6,7 @@ import {
   type UsersListData,
 } from "./users.query";
 
-export type UserListSnapshot = [
+type UserListSnapshot = [
   readonly unknown[],
   UsersListData | undefined,
 ][];
@@ -62,7 +62,7 @@ export function findUserInSnapshot(
   return null;
 }
 
-export function userMatchesList(user: User, params: ListUsersParams): boolean {
+function userMatchesList(user: User, params: ListUsersParams): boolean {
   if (params.roleFilter && user.role !== params.roleFilter) return false;
   const search = params.search.trim().toLocaleLowerCase();
   return !search || user.email.toLocaleLowerCase().includes(search);

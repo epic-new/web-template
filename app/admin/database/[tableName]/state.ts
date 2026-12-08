@@ -10,9 +10,9 @@ export type SortState = DatabaseSortState;
 export type TableRow = DatabaseTableRow;
 
 // Consolidated dialog state
-export type DialogType = "add" | "edit" | "delete" | null;
+type DialogType = "add" | "edit" | "delete" | null;
 
-export interface DialogState {
+interface DialogState {
   tableName: string | null;
   type: DialogType;
   row: TableRow | null;

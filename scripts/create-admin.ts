@@ -27,8 +27,8 @@ export async function createAdmin(input: CreateAdminInput): Promise<CreateAdminR
         headers: new Headers(),
         body: { email: input.email, password: input.password, name: 'Admin' },
       });
-    } catch (err: any) {
-      if (!err.message?.includes('USER_ALREADY_EXISTS')) throw err;
+    } catch (err) {
+      if (!isExistingUserError(err)) throw err;
     }
 
     // Set admin role
@@ -58,6 +58,13 @@ export async function createAdmin(input: CreateAdminInput): Promise<CreateAdminR
   } catch (err: any) {
     return { success: false, error: err?.message || String(err) };
   }
+}
+
+// Better Auth reports an existing email with code
+// USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL; its message is prose, not the code.
+function isExistingUserError(err: unknown): boolean {
+  const code = (err as { body?: { code?: unknown } } | null)?.body?.code;
+  return typeof code === 'string' && code.startsWith('USER_ALREADY_EXISTS');
 }
 
 async function main() {

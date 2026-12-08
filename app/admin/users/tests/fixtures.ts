@@ -50,7 +50,7 @@ export async function signUpUser(options: {
   return created;
 }
 
-export function responseCookieHeaders(response: Response): Headers {
+function responseCookieHeaders(response: Response): Headers {
   const setCookie = response.headers.get("set-cookie");
   if (!setCookie) throw new Error("Authentication response did not set a cookie");
 
@@ -60,7 +60,7 @@ export function responseCookieHeaders(response: Response): Headers {
   return new Headers({ cookie });
 }
 
-export async function signInHeaders(
+async function signInHeaders(
   email: string,
   suppliedPassword = password,
 ): Promise<Headers> {

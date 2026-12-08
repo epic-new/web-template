@@ -9,7 +9,7 @@ import {
   type ViewTableResult,
 } from "./[tableName]/behaviors/view-table/view-table.action";
 
-export const TABLE_DATA_LIMIT = 10;
+const TABLE_DATA_LIMIT = 10;
 
 export interface DatabaseSortState {
   column: string;

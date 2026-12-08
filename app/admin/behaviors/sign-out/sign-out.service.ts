@@ -11,7 +11,7 @@ const signOutInputSchema = z.object({
   sessionToken: z.string().min(1, "Session token is required"),
 });
 
-export type SignOutInput = z.input<typeof signOutInputSchema>;
+type SignOutInput = z.input<typeof signOutInputSchema>;
 export type SignOutResult = { signedOut: true };
 
 export class SignOut {

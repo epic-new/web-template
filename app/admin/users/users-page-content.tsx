@@ -115,7 +115,7 @@ export function UsersPageContent({ actorId }: { actorId: string }) {
         onOpenChange={setCreateDialogOpen}
       />
       <UpdateUserDialog
-        key={`${selectedUser?.id ?? "none"}-${updateDialogOpen}`}
+        key={`update-${selectedUser?.id ?? "none"}-${updateDialogOpen}`}
         actorId={actorId}
         user={selectedUser}
         open={updateDialogOpen}
@@ -134,7 +134,7 @@ export function UsersPageContent({ actorId }: { actorId: string }) {
         onOpenChange={setBanDialogOpen}
       />
       <SetRoleDialog
-        key={`${selectedUser?.id ?? "none"}-${roleDialogOpen}`}
+        key={`role-${selectedUser?.id ?? "none"}-${roleDialogOpen}`}
         actorId={actorId}
         user={selectedUser}
         open={roleDialogOpen}

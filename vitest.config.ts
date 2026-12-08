@@ -17,9 +17,12 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    globalSetup: "./vitest.global-setup.ts",
     setupFiles: "./vitest.setup.ts",
     globals: true,
-    fileParallelism: false,
+    // Files run in parallel, each in its own process. Keep "forks": the test
+    // database is `file::memory:?cache=shared`, shared by everything in one
+    // process, so threads would let files write into each other's database.
     pool: "forks",
     include: [
       "**/*.test.ts",
