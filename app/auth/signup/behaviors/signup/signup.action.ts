@@ -66,8 +66,14 @@ export async function signup(
   const { email, password } = parsed.data;
 
   const allowed = await allowAuthAttempt("sign-up", await headers())
-    .catch((error) => ({ error: authErrorHandler(error).message }));
-  if (typeof allowed === "object") return allowed;
+    .catch((error: unknown) => {
+      // A storage failure is the server's; its message is not the client's.
+      console.error("Sign-up rate limiter failed", error);
+      return null;
+    });
+  if (allowed === null) {
+    return { error: throwAuthError("internalServerError").message };
+  }
   if (!allowed) return { error: TOO_MANY_ATTEMPTS };
 
   const result = await auth.api
