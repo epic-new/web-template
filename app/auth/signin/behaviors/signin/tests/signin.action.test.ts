@@ -9,6 +9,7 @@ import { HOME_URL } from "@/app.config";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { auth } from "@/lib/auth";
+import { TOO_MANY_ATTEMPTS } from "@/lib/auth/rate-limit";
 import { PostDB, PreDB } from "@/lib/db-test";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
@@ -60,6 +61,19 @@ describe("signin action scenarios", () => {
       user: [{ email }],
       session: [{ userId }],
     });
+  });
+
+  it("stops password guessing after five attempts on one email", async () => {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const result = await signIn({ error: null }, signinForm(email, "wrongPassword123"), "/");
+      expect(result.error).not.toBe(TOO_MANY_ATTEMPTS);
+    }
+
+    const result = await signIn({ error: null }, signinForm(email, password), "/");
+
+    expect(result.error).toBe(TOO_MANY_ATTEMPTS);
+    expect(redirect).not.toHaveBeenCalled();
+    await PostDB(db, schema, { session: [] });
   });
 
   it("rejects invalid credentials without creating a session", async () => {

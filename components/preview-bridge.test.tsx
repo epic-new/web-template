@@ -240,6 +240,9 @@ describe('PreviewBridge', () => {
       ['an absolute URL', 'https://evil.example/'],
       ['a protocol-relative URL', '//evil.example/'],
       ['a backslash-escaped URL', '/\\evil.example/'],
+      ['a tab-escaped URL', '/\t/evil.example/'],
+      ['a newline-escaped URL', '/\n/evil.example/'],
+      ['a backslash later in the path', '/tasks\\..\\/evil.example/'],
       ['a relative path', 'tasks'],
       ['a number', 42],
     ])('refuses to navigate to %s', async (_label, path) => {

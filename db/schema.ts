@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, index } from "drizzle-orm/sqlite-core";
 
 export const user = sqliteTable("user", {
   id: text("id").primaryKey(),
@@ -70,3 +70,31 @@ export const verification = sqliteTable("verification", {
 
 export type InsertVerification = typeof verification.$inferInsert;
 export type SelectVerification = typeof verification.$inferSelect;
+
+// Better Auth's /api/auth request counters (rateLimit.storage: "database"),
+// shared by every server instance.
+export const rateLimit = sqliteTable("rate_limit", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  count: integer("count").notNull(),
+  lastRequest: integer("last_request").notNull(),
+});
+
+export type InsertRateLimit = typeof rateLimit.$inferInsert;
+export type SelectRateLimit = typeof rateLimit.$inferSelect;
+
+// Sign-in and sign-up attempt counters (lib/auth/rate-limit.ts). Not kept in
+// rate_limit: Better Auth prunes that table by its own windows, which can be
+// shorter than these and would reset a count early.
+export const authAttempt = sqliteTable(
+  "auth_attempt",
+  {
+    key: text("key").primaryKey(),
+    count: integer("count").notNull(),
+    windowStart: integer("window_start").notNull(),
+  },
+  (table) => [index("auth_attempt_window_start_idx").on(table.windowStart)],
+);
+
+export type InsertAuthAttempt = typeof authAttempt.$inferInsert;
+export type SelectAuthAttempt = typeof authAttempt.$inferSelect;

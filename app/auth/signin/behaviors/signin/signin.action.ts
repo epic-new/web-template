@@ -3,6 +3,7 @@
 import { HOME_URL } from "@/app.config";
 import { auth } from "@/lib/auth";
 import { authErrorHandler, throwAuthError } from "@/lib/auth/error";
+import { allowAuthAttempt, TOO_MANY_ATTEMPTS } from "@/lib/auth/rate-limit";
 import { safeRedirectPath } from "@/lib/auth/redirect";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -45,10 +46,22 @@ export async function signIn(
   }
 
   const { email, password } = parsed.data;
+  const requestHeaders = await headers();
+
+  const allowed = await allowAuthAttempt("sign-in", requestHeaders, email)
+    .catch((error: unknown) => {
+      // A storage failure is the server's; its message is not the client's.
+      console.error("Sign-in rate limiter failed", error);
+      return null;
+    });
+  if (allowed === null) {
+    return { error: throwAuthError("internalServerError").message };
+  }
+  if (!allowed) return { error: TOO_MANY_ATTEMPTS };
 
   try {
     await auth.api.signInEmail({
-      headers: await headers(),
+      headers: requestHeaders,
       body: {
         email,
         password,

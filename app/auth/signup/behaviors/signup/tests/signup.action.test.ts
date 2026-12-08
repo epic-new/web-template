@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
+vi.mock("next/headers", () => ({
+  headers: vi.fn(() => Promise.resolve(new Headers())),
+}));
 vi.mock("@/lib/auth", async () => {
   const actual = await vi.importActual<typeof import("@/lib/auth")>("@/lib/auth");
   return { ...actual, getUser: vi.fn() };
@@ -10,6 +13,8 @@ import { HOME_URL } from "@/app.config";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { getUser } from "@/lib/auth";
+import { TOO_MANY_ATTEMPTS } from "@/lib/auth/rate-limit";
+import { headers } from "next/headers";
 import { PostDB, PreDB } from "@/lib/db-test";
 import { redirect } from "next/navigation";
 import { signup } from "../signup.action";
@@ -27,6 +32,7 @@ describe("signup action scenarios", () => {
     await PreDB(db, schema, { user: [], account: [], session: [] });
     vi.mocked(getUser).mockResolvedValue({ user: null } as never);
     vi.mocked(redirect).mockReset();
+    vi.mocked(headers).mockResolvedValue(new Headers() as never);
   });
 
   it("creates the account and redirects", async () => {
@@ -66,5 +72,21 @@ describe("signup action scenarios", () => {
       error: "Passwords do not match",
     });
     await PostDB(db, schema, { user: [], account: [], session: [] });
+  });
+
+  it("stops one IP from creating accounts after five sign-ups a minute", async () => {
+    vi.mocked(headers).mockResolvedValue(
+      new Headers({ "x-forwarded-for": "203.0.113.7" }) as never,
+    );
+
+    for (let i = 1; i <= 5; i++) {
+      await signup({ error: null }, signupForm(`bulk-${i}@example.com`), "/");
+    }
+    const result = await signup({ error: null }, signupForm("bulk-6@example.com"), "/");
+
+    expect(result.error).toBe(TOO_MANY_ATTEMPTS);
+    await PostDB(db, schema, {
+      user: [1, 2, 3, 4, 5].map((i) => ({ email: `bulk-${i}@example.com` })),
+    });
   });
 });

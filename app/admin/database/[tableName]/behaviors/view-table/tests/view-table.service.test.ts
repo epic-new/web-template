@@ -32,6 +32,25 @@ describe("ViewTable", () => {
     }));
   });
 
+  it("refuses to show an administrator the verification table", async () => {
+    const now = new Date();
+    await PreDB(db, schema, {
+      verification: [{
+        id: "v1",
+        identifier: "magic-link:secret-token",
+        value: "{}",
+        expiresAt: now,
+        createdAt: now,
+        updatedAt: now,
+      }],
+    });
+
+    await expect(ViewTable.execute({
+      actor: { id: "admin", role: "admin" },
+      input: { tableName: "verification", page: 1, limit: 10 },
+    })).rejects.toThrow('Forbidden - "verification" holds credentials');
+  });
+
   it("rejects a non-administrator before exposing rows", async () => {
     await expect(ViewTable.execute({
       actor: { id: "member", role: "user" },

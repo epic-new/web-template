@@ -55,9 +55,13 @@ export const auth = betterAuth({
   trustedOrigins: [
     baseUrl,
     ...envList("BETTER_AUTH_TRUSTED_ORIGINS"),
-    "http://localhost:3000",
+    ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:3000"]),
   ],
-  trustedProxyHeaders: true,
+  // Counters live in the database (db/schema.ts `rateLimit`): in memory each
+  // serverless instance would keep its own count and lose it on a cold start.
+  rateLimit: {
+    storage: "database",
+  },
   advanced: {
     cookiePrefix: BETTER_AUTH_COOKIE_PREFIX,
     useSecureCookies: isSecureContext,

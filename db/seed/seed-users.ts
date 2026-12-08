@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { auth } from "../../lib/auth";
+import { resetCredentials } from "../../lib/auth/credentials";
 import { db } from "../index";
 import { user } from "../schema";
 import { loadUserSeeds, saveUserSeeds, type UserSeed } from "./seed-store";
@@ -71,11 +72,9 @@ async function ensureUser(seed: UserSeed): Promise<UserSeed> {
       .limit(1);
     if (!row) throw error; // duplicate reported but row not found — surface it
 
-    const ctx = await auth.$context;
-    await ctx.internalAdapter.updatePassword(
-      row.id,
-      await ctx.password.hash(seed.password),
-    );
+    // Also ends the user's sessions: whoever registered a seed email first
+    // must not stay signed in to an account the seed may make an admin.
+    await resetCredentials(row.id, seed.password);
     return { ...seed, userId: row.id };
   }
 }

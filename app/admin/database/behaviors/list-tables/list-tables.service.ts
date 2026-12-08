@@ -24,7 +24,10 @@ export class ListTables {
   }): Promise<ListTablesResult> {
     const actor = actorSchema.parse(command.actor);
     this.authorize(actor, []);
-    return DatabaseTableModel.list();
+    const tables = await DatabaseTableModel.list();
+    return tables.filter((table) =>
+      DatabasePolicy.inspect(actor, [], { tableName: table.name }),
+    );
   }
 
   private static authorize(
