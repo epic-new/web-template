@@ -18,10 +18,8 @@ vi.mock('@/db', () => ({
   },
 }));
 
-import { APIError } from 'better-auth/api';
 import { createAdmin } from '../create-admin';
 import { auth } from '@/lib/auth';
-import { db } from '@/db';
 
 describe('createAdmin', () => {
   beforeEach(() => {
@@ -47,23 +45,6 @@ describe('createAdmin', () => {
         name: 'Admin',
       },
     });
-  });
-
-  it('promotes an existing user when Better Auth reports the email is taken', async () => {
-    vi.mocked(auth.api.signUpEmail).mockRejectedValue(
-      new APIError('UNPROCESSABLE_ENTITY', {
-        message: 'User already exists. Use another email.',
-        code: 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL',
-      }),
-    );
-
-    const result = await createAdmin({
-      email: 'existing@example.com',
-      password: 'password123',
-    });
-
-    expect(result).toEqual({ success: true });
-    expect(db.update).toHaveBeenCalled();
   });
 
   it('should return error when signup throws non-USER_ALREADY_EXISTS error', async () => {

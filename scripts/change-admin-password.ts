@@ -1,6 +1,6 @@
+import { verifyCredentials } from '../lib/auth/credentials';
 import { auth } from '../lib/auth';
 import { UserModel } from '../shared/models/user';
-import { parseSetCookieHeader } from 'better-auth/cookies';
 
 export interface ChangeAdminPasswordInput {
   oldPassword: string;
@@ -27,36 +27,26 @@ export async function changeAdminPassword(
       return { success: false, error: 'USER_NOT_FOUND' };
     }
 
-    // 2. Verify old password by signing in (asResponse to get set-cookie headers)
-    const signInResponse = await auth.api.signInEmail({
-      headers: new Headers(),
-      body: { email: adminUser.email, password: input.oldPassword },
-      asResponse: true,
-    });
-
-    if (!signInResponse.ok) {
+    // 2. Check the old password against the stored hash. Signing in to get a
+    // session cookie, as this used to, read the wrong cookie name (the
+    // template's prefix is `sandbox-auth`) and always failed.
+    if (!(await verifyCredentials(adminUser.id, input.oldPassword))) {
       return { success: false, error: 'INVALID_PASSWORD' };
     }
 
-    // 3. Extract signed session cookie from response
-    const setCookieHeader = signInResponse.headers.get('set-cookie') || '';
-    const cookies = parseSetCookieHeader(setCookieHeader);
-    const signedToken =
-      cookies.get('better-auth.session_token')?.value ||
-      cookies.get('__Secure-better-auth.session_token')?.value;
-
-    if (!signedToken) {
-      return { success: false, error: 'Failed to establish admin session' };
+    // 3. Store the new password. Better Auth's own length rules still apply.
+    const ctx = await auth.$context;
+    const { minPasswordLength, maxPasswordLength } = ctx.password.config;
+    if (input.newPassword.length < minPasswordLength) {
+      return { success: false, error: 'PASSWORD_TOO_SHORT' };
     }
-
-    // 4. Set new password via admin plugin (setUserPassword)
-    const sessionHeaders = new Headers();
-    sessionHeaders.set('cookie', `better-auth.session_token=${signedToken}`);
-
-    await auth.api.setUserPassword({
-      headers: sessionHeaders,
-      body: { newPassword: input.newPassword, userId: adminUser.id },
-    });
+    if (input.newPassword.length > maxPasswordLength) {
+      return { success: false, error: 'PASSWORD_TOO_LONG' };
+    }
+    await ctx.internalAdapter.updatePassword(
+      adminUser.id,
+      await ctx.password.hash(input.newPassword),
+    );
 
     return { success: true };
   } catch (error: unknown) {

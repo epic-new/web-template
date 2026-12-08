@@ -1,4 +1,5 @@
 import { auth } from '../lib/auth';
+import { magicLinkVerifyPath } from '../lib/auth/magic-link';
 import { db } from '../db';
 import { verification } from '../db/schema';
 import { desc } from 'drizzle-orm';
@@ -38,7 +39,7 @@ export async function generateMagicLink(input: GenerateMagicLinkInput): Promise<
 
     return {
       success: true,
-      magicLinkPath: `/api/auth/magic-link/verify?token=${record.identifier}&callbackURL=${encodeURIComponent(callbackURL)}`,
+      magicLinkPath: magicLinkVerifyPath(record.identifier, callbackURL),
     };
   } catch (err: any) {
     return { success: false, error: err?.message || String(err) };

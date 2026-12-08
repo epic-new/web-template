@@ -1,4 +1,6 @@
 import { auth } from '../lib/auth';
+import { resetCredentials } from '../lib/auth/credentials';
+import { magicLinkVerifyPath } from '../lib/auth/magic-link';
 import { db } from '../db';
 import { verification, user as userTable } from '../db/schema';
 import { desc, eq } from 'drizzle-orm';
@@ -21,7 +23,10 @@ export async function createAdmin(input: CreateAdminInput): Promise<CreateAdminR
       return { success: false, error: 'BETTER_AUTH_SECRET is missing' };
     }
 
-    // Create user (ignore if already exists)
+    // Create the user. If the email is already registered — by an earlier
+    // run, or by anyone who signed up with it first — take the account over:
+    // this password replaces theirs and their sessions end, before it
+    // becomes an admin.
     try {
       await auth.api.signUpEmail({
         headers: new Headers(),
@@ -29,6 +34,13 @@ export async function createAdmin(input: CreateAdminInput): Promise<CreateAdminR
       });
     } catch (err) {
       if (!isExistingUserError(err)) throw err;
+      const [existing] = await db
+        .select({ id: userTable.id })
+        .from(userTable)
+        .where(eq(userTable.email, input.email.toLowerCase()))
+        .limit(1);
+      if (!existing) throw err;
+      await resetCredentials(existing.id, input.password);
     }
 
     // Set admin role
@@ -53,7 +65,7 @@ export async function createAdmin(input: CreateAdminInput): Promise<CreateAdminR
 
     return {
       success: true,
-      magicLinkPath: `/api/auth/magic-link/verify?token=${record.identifier}&callbackURL=${encodeURIComponent(callbackURL)}`,
+      magicLinkPath: magicLinkVerifyPath(record.identifier, callbackURL),
     };
   } catch (err: any) {
     return { success: false, error: err?.message || String(err) };
