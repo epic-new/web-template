@@ -1,13 +1,13 @@
 import "./vitest.env"; // MUST be first — sets DATABASE_URL=":memory:" before "@/db" is imported
 import "@testing-library/jest-dom/vitest";
 import { config } from "dotenv";
-import { beforeAll, beforeEach, vi } from "vitest";
+import { beforeAll, beforeEach, inject, vi } from "vitest";
 
 // Load .env for non-DB vars (BETTER_AUTH_SECRET, NEXT_PUBLIC_BASE_URL, …).
 // DATABASE_URL stays ":memory:" from ./vitest.env: `.env` is loaded without
 // override, and .env.test must not define DATABASE_URL (see vitest.env.ts).
-config({ path: ".env" });
-config({ path: ".env.test", override: true });
+config({ path: ".env", quiet: true });
+config({ path: ".env.test", override: true, quiet: true });
 
 import { sql } from "drizzle-orm";
 import { db } from "@/db";
@@ -28,32 +28,13 @@ const tableNames = Object.values(schema)
   .filter((t) => !!(t as unknown as Record<symbol, unknown>)?.[TABLE_SYMBOL])
   .map((t) => (t as unknown as Record<symbol, unknown>)[NAME_SYMBOL] as string);
 
-// Push schema before all tests.
-//
-// drizzle-kit draws a "Pulling schema from database..." spinner straight onto
-// the terminal, and this runs once per test file — on a full run it was most of
-// the output a coding agent had to read. Muted while it runs; a failed push
-// still throws and fails the file.
+// Create the schema before this file's tests. The statements come from
+// vitest.global-setup.ts, generated once per run from the Drizzle schema.
 beforeAll(async () => {
-  const { pushSQLiteSchema } = await import("drizzle-kit/api");
-  await withoutTerminalOutput(async () => {
-    const { apply } = await pushSQLiteSchema(schema, db);
-    await apply();
-  });
-}, 20000);
-
-async function withoutTerminalOutput<T>(run: () => Promise<T>): Promise<T> {
-  const stdout = process.stdout.write;
-  const stderr = process.stderr.write;
-  process.stdout.write = (() => true) as typeof process.stdout.write;
-  process.stderr.write = (() => true) as typeof process.stderr.write;
-  try {
-    return await run();
-  } finally {
-    process.stdout.write = stdout;
-    process.stderr.write = stderr;
+  for (const statement of inject("schemaStatements")) {
+    await db.run(sql.raw(statement));
   }
-}
+});
 
 // Clean all tables before each test
 beforeEach(async () => {
