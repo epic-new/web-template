@@ -330,7 +330,8 @@ export default function ButtonPage() {
             title="As Link (using buttonVariants)"
             code={`// buttonVariants is a CLIENT-ONLY export — only call it inside a
 // Client Component ('use client'). In a Server Component, use
-// <Button asChild><Link href="...">…</Link></Button> instead, or it
+// <Button nativeButton={false} render={<Link href="..." />}>…</Button>
+// instead, or it
 // throws "Attempted to call buttonVariants() from the server" at render.
 <a href="#" className={buttonVariants({ variant: "outline" })}>
   <Download />

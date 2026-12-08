@@ -422,10 +422,8 @@ export default function CalendarPage() {
             <pre className="mt-2 rounded bg-muted p-2 text-xs">
               <code>{`// Date picker in a popover
 <Popover>
-  <PopoverTrigger asChild>
-    <Button variant="outline">
-      {date ? format(date, "PPP") : "Pick a date"}
-    </Button>
+  <PopoverTrigger render={<Button variant="outline" />}>
+    {date ? format(date, "PPP") : "Pick a date"}
   </PopoverTrigger>
   <PopoverContent>
     <Calendar

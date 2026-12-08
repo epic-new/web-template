@@ -261,11 +261,13 @@ export default function DropdownMenuPage() {
           <ComponentPreview
             title="Basic Dropdown"
             code={`<DropdownMenu>
-  <DropdownMenuTrigger>
-    <Button variant="outline">Open</Button>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Open
   </DropdownMenuTrigger>
   <DropdownMenuContent>
-    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+    </DropdownMenuGroup>
     <DropdownMenuSeparator />
     <DropdownMenuItem>Profile</DropdownMenuItem>
     <DropdownMenuItem>Billing</DropdownMenuItem>
@@ -274,11 +276,13 @@ export default function DropdownMenuPage() {
 </DropdownMenu>`}
           >
             <DropdownMenu>
-              <DropdownMenuTrigger>
-                <Button variant="outline">Open</Button>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Open
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>Profile</DropdownMenuItem>
                 <DropdownMenuItem>Billing</DropdownMenuItem>
@@ -290,8 +294,8 @@ export default function DropdownMenuPage() {
           <ComponentPreview
             title="With Icons and Shortcuts"
             code={`<DropdownMenu>
-  <DropdownMenuTrigger>
-    <Button variant="outline">Open</Button>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Open
   </DropdownMenuTrigger>
   <DropdownMenuContent className="w-56">
     <DropdownMenuItem>
@@ -313,11 +317,13 @@ export default function DropdownMenuPage() {
 </DropdownMenu>`}
           >
             <DropdownMenu>
-              <DropdownMenuTrigger>
-                <Button variant="outline">Open</Button>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Open
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
@@ -417,11 +423,13 @@ export default function DropdownMenuPage() {
 const [showActivityBar, setShowActivityBar] = React.useState(false)
 
 <DropdownMenu>
-  <DropdownMenuTrigger>
-    <Button variant="outline">Open</Button>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Open
   </DropdownMenuTrigger>
   <DropdownMenuContent className="w-56">
-    <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+    </DropdownMenuGroup>
     <DropdownMenuSeparator />
     <DropdownMenuCheckboxItem
       checked={showStatusBar}
@@ -439,11 +447,13 @@ const [showActivityBar, setShowActivityBar] = React.useState(false)
 </DropdownMenu>`}
           >
             <DropdownMenu>
-              <DropdownMenuTrigger>
-                <Button variant="outline">Open</Button>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Open
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56">
-                <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuCheckboxItem
                   checked={showStatusBar}
@@ -467,11 +477,13 @@ const [showActivityBar, setShowActivityBar] = React.useState(false)
             code={`const [position, setPosition] = React.useState('bottom')
 
 <DropdownMenu>
-  <DropdownMenuTrigger>
-    <Button variant="outline">Open</Button>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Open
   </DropdownMenuTrigger>
   <DropdownMenuContent className="w-56">
-    <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+    </DropdownMenuGroup>
     <DropdownMenuSeparator />
     <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
       <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
@@ -482,11 +494,13 @@ const [showActivityBar, setShowActivityBar] = React.useState(false)
 </DropdownMenu>`}
           >
             <DropdownMenu>
-              <DropdownMenuTrigger>
-                <Button variant="outline">Open</Button>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Open
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56">
-                <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup
                   value={position}
@@ -507,11 +521,13 @@ const [showActivityBar, setShowActivityBar] = React.useState(false)
           <ComponentPreview
             title="Full Example with Submenu"
             code={`<DropdownMenu>
-  <DropdownMenuTrigger>
-    <Button variant="outline">Open</Button>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Open
   </DropdownMenuTrigger>
   <DropdownMenuContent className="w-56">
-    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+    </DropdownMenuGroup>
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
       <DropdownMenuItem>
@@ -549,11 +565,13 @@ const [showActivityBar, setShowActivityBar] = React.useState(false)
 </DropdownMenu>`}
           >
             <DropdownMenu>
-              <DropdownMenuTrigger>
-                <Button variant="outline">Open</Button>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Open
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
@@ -650,8 +668,8 @@ const [showActivityBar, setShowActivityBar] = React.useState(false)
             <h4 className="font-medium text-foreground">Basic Usage</h4>
             <pre className="mt-2 rounded bg-muted p-2 text-xs">
               <code>{`<DropdownMenu>
-  <DropdownMenuTrigger>
-    <Button variant="outline">Open</Button>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Open
   </DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuItem>Action 1</DropdownMenuItem>

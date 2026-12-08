@@ -441,12 +441,10 @@ export default function SidebarPage() {
   <SidebarMenu>
     <SidebarMenuItem>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <SidebarMenuButton>
-            <User />
-            <span>Username</span>
-            <ChevronUp className="ml-auto" />
-          </SidebarMenuButton>
+        <DropdownMenuTrigger render={<SidebarMenuButton />}>
+          <User />
+          <span>Username</span>
+          <ChevronUp className="ml-auto" />
         </DropdownMenuTrigger>
         <DropdownMenuContent side="top">
           <DropdownMenuItem>Account</DropdownMenuItem>

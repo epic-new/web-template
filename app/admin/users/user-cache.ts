@@ -65,7 +65,9 @@ export function findUserInSnapshot(
 function userMatchesList(user: User, params: ListUsersParams): boolean {
   if (params.roleFilter && user.role !== params.roleFilter) return false;
   const search = params.search.trim().toLocaleLowerCase();
-  return !search || user.email.toLocaleLowerCase().includes(search);
+  return !search ||
+    user.email.toLocaleLowerCase().includes(search) ||
+    (user.name ?? "").toLocaleLowerCase().includes(search);
 }
 
 export function addUserToMatchingLists(

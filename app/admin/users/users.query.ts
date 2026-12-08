@@ -51,7 +51,8 @@ function buildInput(params: ListUsersParams): ListUsersInput {
 
   if (params.search.trim()) {
     input.searchValue = params.search.trim();
-    input.searchField = "email";
+    // The box says "Search by name or email".
+    input.searchField = "any";
     input.searchOperator = "contains";
   }
   if (params.roleFilter === "user" || params.roleFilter === "admin") {

@@ -12,7 +12,7 @@ import { z } from "zod";
 
 const listUsersInputSchema = z.object({
   searchValue: z.string().trim().optional(),
-  searchField: z.enum(["email", "name"]).optional(),
+  searchField: z.enum(["email", "name", "any"]).optional(),
   searchOperator: z.enum(["contains", "starts_with", "ends_with"]).optional(),
   limit: z.number().int().min(1).max(100).default(10),
   offset: z.number().int().min(0).default(0),

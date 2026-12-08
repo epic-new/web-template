@@ -111,6 +111,14 @@ describe("UserModel", () => {
       offset: 0,
       sortDirection: "asc",
     })).resolves.toMatchObject({ total: 1, users: [{ id: "member" }] });
+    // "Membe" is in Member's name; "any" also searches names.
+    await expect(UserModel.list({
+      searchValue: "Membe",
+      searchField: "any",
+      limit: 10,
+      offset: 0,
+      sortDirection: "asc",
+    })).resolves.toMatchObject({ total: 1, users: [{ id: "member" }] });
 
     await expect(UserModel.update("member", { role: "admin" })).resolves.toMatchObject({
       id: "member",
