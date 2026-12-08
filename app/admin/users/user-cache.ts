@@ -62,8 +62,9 @@ export function findUserInSnapshot(
   return null;
 }
 
-// SQLite's LIKE, which the server search uses, folds case for ASCII only;
-// folding the same way keeps the optimistic list matching the server's.
+// SQLite's LIKE, which the server search uses, folds case for ASCII only, so
+// this does too. LIKE also reads `%` and `_` as wildcards; a search holding
+// them can differ here until the refetch settles the list.
 function foldAsciiCase(value: string): string {
   return value.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
 }
