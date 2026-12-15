@@ -1,9 +1,8 @@
 import { defineConfig } from "vitest/config";
-import react from "@vitejs/plugin-react";
 import path from "path";
+import EnvironmentSequencer from "./shared/tests/vitest/environment.sequencer";
 
 export default defineConfig({
-  plugins: [react()],
   resolve: {
     tsconfigPaths: true,
     alias: {
@@ -20,10 +19,16 @@ export default defineConfig({
     globalSetup: "./vitest.global-setup.ts",
     setupFiles: "./vitest.setup.ts",
     globals: true,
-    // Files run in parallel, each in its own process. Keep "forks": the test
-    // database is `file::memory:?cache=shared`, shared by everything in one
-    // process, so threads would let files write into each other's database.
+    // A few processes share the files, one file at a time in each. Keep "forks":
+    // the test database is `file::memory:?cache=shared`, shared by everything in
+    // one process, so threads would let files write into each other's database.
     pool: "forks",
+    // Starting a process costs more than the tests of most files, so it is kept
+    // and the runner cleans it between files. `--isolate` goes back to a process
+    // per file, to check whether a failure comes from sharing one.
+    isolate: false,
+    runner: "./shared/tests/vitest/shared-worker.runner.ts",
+    sequence: { sequencer: EnvironmentSequencer },
     include: [
       "**/*.test.ts",
       "**/*.test.tsx",

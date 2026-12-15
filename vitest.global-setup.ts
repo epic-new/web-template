@@ -18,5 +18,11 @@ export default async function setup(project: TestProject) {
     await generateSQLiteDrizzleJson({}),
     await generateSQLiteDrizzleJson(schema),
   );
-  project.provide("schemaStatements", statements);
+  // A process runs many files and keeps its database, so the tables may exist.
+  project.provide(
+    "schemaStatements",
+    statements.map((statement) =>
+      statement.replace(/^CREATE (TABLE|UNIQUE INDEX|INDEX) /, "CREATE $1 IF NOT EXISTS "),
+    ),
+  );
 }

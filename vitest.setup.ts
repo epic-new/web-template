@@ -1,7 +1,7 @@
 import "./vitest.env"; // MUST be first — sets DATABASE_URL=":memory:" before "@/db" is imported
 import "@testing-library/jest-dom/vitest";
 import { config } from "dotenv";
-import { beforeAll, beforeEach, inject, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, inject, vi } from "vitest";
 
 // Load .env for non-DB vars (BETTER_AUTH_SECRET, NEXT_PUBLIC_BASE_URL, …).
 // DATABASE_URL stays ":memory:" from ./vitest.env: `.env` is loaded without
@@ -44,3 +44,14 @@ beforeEach(async () => {
   }
   await db.run(sql`PRAGMA foreign_keys = ON`);
 });
+
+// React Testing Library hooks its cleanup into the file that first imports it,
+// and the process runs many files: here every jsdom file gets the same hooks.
+if (typeof document !== "undefined") {
+  process.env.RTL_SKIP_AUTO_CLEANUP = "true";
+  const { cleanup } = await import("@testing-library/react");
+  beforeAll(() => {
+    Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+  });
+  afterEach(() => cleanup());
+}
