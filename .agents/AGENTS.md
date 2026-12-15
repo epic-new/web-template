@@ -120,9 +120,14 @@ Test output is short for coding agents on purpose: Vitest switches to its
 `agent` reporter by itself when it detects one — failures only — **unless a
 `--reporter` is passed**, so do not add one.
 
-Test files run in parallel, one process each, and each process has its own
-in-memory database. `vitest.global-setup.ts` generates the schema SQL once per
-run, and `vitest.setup.ts` creates the tables in each file's database.
+Test files run in parallel in a few processes, each with its own in-memory
+database. A process runs many files, one at a time:
+`shared/tests/vitest/shared-worker.runner.ts` resets modules, mocks, timers,
+environment variables, globals and the page between them, and every test starts
+with empty tables. If a file fails in the full run but passes alone, run
+`bun run test --isolate` (a process per file, slower): passing there means an
+earlier file left something behind.
+`vitest.global-setup.ts` generates the schema SQL once per run.
 
 ## Testing
 
