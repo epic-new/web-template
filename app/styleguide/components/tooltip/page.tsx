@@ -449,7 +449,7 @@ export default function TooltipPage() {
               Disabled elements workaround
             </h3>
             <p>
-              Disabled elements don't fire events. Wrap disabled buttons in
+              Disabled elements don&apos;t fire events. Wrap disabled buttons in
               a{' '}
               <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
                 {'<span>'}

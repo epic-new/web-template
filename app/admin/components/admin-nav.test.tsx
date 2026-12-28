@@ -29,7 +29,7 @@ describe("AdminNav sign-out scenarios", () => {
     signOut.handleSignOut.mockResolvedValue(undefined);
     render(<AdminNav />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Logout" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
 
     await waitFor(() => expect(signOut.handleSignOut).toHaveBeenCalledOnce());
   });

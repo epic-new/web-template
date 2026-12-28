@@ -24,7 +24,7 @@ export default function SonnerPage() {
           Sonner provides toast notifications that appear temporarily to give
           users feedback on actions. Use toasts for non-blocking messages like
           success confirmations, errors, warnings, or informational updates that
-          don't require user interaction.
+          don&apos;t require user interaction.
         </p>
       </section>
 
@@ -447,7 +447,7 @@ import { toast } from 'sonner'
               <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
                 @/components/ui/sonner
               </code>{' '}
-              must be in the root layout. It's already configured with
+              must be in the root layout. It&apos;s already configured with
               theme-aware styling in this project.
             </p>
           </div>

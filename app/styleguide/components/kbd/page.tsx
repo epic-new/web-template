@@ -102,7 +102,7 @@ export default function KbdPage() {
       <Section id="overview" title="What it is">
         <div className="prose prose-gray dark:prose-invert max-w-none">
           <p className="text-muted-foreground">
-            The Kbd component renders a styled keyboard key indicator. It's
+            The Kbd component renders a styled keyboard key indicator. It&apos;s
             commonly used to display keyboard shortcuts in documentation, help
             text, or application interfaces.
           </p>

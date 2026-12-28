@@ -24,7 +24,7 @@ describe("signin form scenarios", () => {
     });
 
     fireEvent.submit(
-      screen.getByRole("button", { name: "SIGN IN" }).closest("form")!,
+      screen.getByRole("button", { name: "Sign in" }).closest("form")!,
     );
 
     expect(formAction).toHaveBeenCalledOnce();

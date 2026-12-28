@@ -71,7 +71,7 @@ export function AdminNav() {
           disabled={isLoading}
         >
           <LogOut className="h-4 w-4 mr-2" />
-          {isLoading ? "Signing out…" : "Logout"}
+          {isLoading ? "Signing out…" : "Sign out"}
         </Button>
       </form>
     </nav>

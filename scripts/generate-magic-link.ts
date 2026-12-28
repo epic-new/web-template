@@ -41,8 +41,8 @@ export async function generateMagicLink(input: GenerateMagicLinkInput): Promise<
       success: true,
       magicLinkPath: magicLinkVerifyPath(record.identifier, callbackURL),
     };
-  } catch (err: any) {
-    return { success: false, error: err?.message || String(err) };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : String(err) };
   }
 }
 

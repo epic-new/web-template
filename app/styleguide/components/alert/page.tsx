@@ -26,7 +26,7 @@ export default function AlertPage() {
         </h2>
         <p className="text-muted-foreground">
           The Alert component displays important messages that require user
-          attention but don't interrupt the user's workflow. Use alerts
+          attention but don&apos;t interrupt the user&apos;s workflow. Use alerts
           for informational messages, success confirmations, warnings, or error
           notifications that appear inline within the page content.
         </p>

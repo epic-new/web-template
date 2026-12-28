@@ -1,8 +1,8 @@
 "use client";
 
 import { useSignup } from "../behaviors/signup/use-signup.hook";
-import { signOutAction } from "./signout-action";
-import { useTransition } from "react";
+import { SIGNUP_URL } from "@/app.config";
+import { useSignOut } from "@/shared/hooks/use-sign-out.hook";
 
 // Simple Lock Icon for Password Field
 const LockIcon = () => (
@@ -36,20 +36,28 @@ const UserIcon = () => (
   </svg>
 );
 
+function SignOutButton() {
+  const { handleSignOut, isLoading } = useSignOut(SIGNUP_URL);
+
+  return (
+    <button
+      type="button"
+      onClick={handleSignOut}
+      disabled={isLoading}
+      className="ml-2 underline font-semibold hover:text-destructive/80 disabled:opacity-50 cursor-pointer"
+    >
+      {isLoading ? "Signing out..." : "Sign out"}
+    </button>
+  );
+}
+
 interface SignUpFormProps {
   redirectURL: string;
 }
 
 export default function SignUpForm({ redirectURL }: SignUpFormProps) {
   const { state, formAction, isLoading } = useSignup(redirectURL);
-  const [isPending, startTransition] = useTransition();
   const isAlreadyLoggedInError = state.error?.includes("already logged in");
-
-  const handleSignOut = () => {
-    startTransition(async () => {
-      await signOutAction();
-    });
-  };
 
   return (
     <form action={formAction} className="space-y-6">
@@ -63,16 +71,7 @@ export default function SignUpForm({ redirectURL }: SignUpFormProps) {
           </span>
           <div className="block font-mono text-destructive text-sm mt-2">
             <span>{state.error}</span>
-            {isAlreadyLoggedInError && (
-              <button
-                type="button"
-                onClick={handleSignOut}
-                disabled={isPending}
-                className="ml-2 underline font-semibold hover:text-destructive/80 disabled:opacity-50 cursor-pointer"
-              >
-                {isPending ? "Signing out..." : "Sign out"}
-              </button>
-            )}
+            {isAlreadyLoggedInError && <SignOutButton />}
           </div>
         </div>
       )}

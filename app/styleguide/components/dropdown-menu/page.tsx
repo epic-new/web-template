@@ -150,7 +150,7 @@ export default function DropdownMenuPage() {
           <p className="text-muted-foreground">
             <strong>Key difference:</strong> Unlike Context Menu
             (right-click-triggered), Dropdown Menu is activated by clicking a
-            trigger button. Unlike Menubar, it's a standalone component
+            trigger button. Unlike Menubar, it&apos;s a standalone component
             rather than a horizontal bar.
           </p>
         </div>

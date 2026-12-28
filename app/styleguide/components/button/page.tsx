@@ -404,7 +404,7 @@ export default function ButtonPage() {
               <li>
                 Icons automatically size to 16px via{' '}
                 <code className="rounded bg-muted px-1">
-                  [&_svg:not([class*='size-'])]:size-4
+                  {"[&_svg:not([class*='size-'])]:size-4"}
                 </code>
               </li>
               <li>

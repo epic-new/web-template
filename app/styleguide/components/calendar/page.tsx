@@ -99,10 +99,10 @@ function SingleDateCalendar() {
 }
 
 function RangeCalendar() {
-  const [range, setRange] = React.useState<DateRange | undefined>({
+  const [range, setRange] = React.useState<DateRange | undefined>(() => ({
     from: new Date(),
     to: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-  })
+  }))
   return (
     <Calendar
       mode="range"
@@ -113,7 +113,7 @@ function RangeCalendar() {
 }
 
 function MultipleCalendar() {
-  const [dates, setDates] = React.useState<Date[] | undefined>([
+  const [dates, setDates] = React.useState<Date[] | undefined>(() => [
     new Date(),
     new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
   ])

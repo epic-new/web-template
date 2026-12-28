@@ -90,7 +90,10 @@ async function ensureUser(seed: UserSeed): Promise<UserSeed> {
  */
 export async function seedUsers(): Promise<UserSeed[]> {
   const existing = loadUserSeeds();
-  const targets = withRoles(existing.length === 0 ? generateUsers() : existing);
+  // SEED_PASSWORD is for a run that signs in unattended (.epic/proof.json): no
+  // fixed password lives in the code, where a deployed database could get it.
+  const targets = withRoles(existing.length === 0 ? generateUsers() : existing)
+    .map((seed) => ({ ...seed, password: process.env.SEED_PASSWORD || seed.password }));
 
   const reconciled: UserSeed[] = [];
   for (const target of targets) {

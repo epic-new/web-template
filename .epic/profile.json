@@ -1,0 +1,5 @@
+{
+  "architecture": "epic",
+  "profile": "nextjs",
+  "base": { "name": "web-template", "version": "1.0.0" }
+}

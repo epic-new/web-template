@@ -28,7 +28,7 @@ describe('createAdmin', () => {
   });
 
   it('should create admin user successfully', async () => {
-    vi.mocked(auth.api.signUpEmail).mockResolvedValue({} as any);
+    vi.mocked(auth.api.signUpEmail).mockResolvedValue({} as never);
 
     const result = await createAdmin({
       email: 'admin@example.com',

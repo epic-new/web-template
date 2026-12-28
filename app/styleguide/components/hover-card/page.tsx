@@ -567,7 +567,7 @@ export default function HoverCardPage() {
               <li>Primarily for sighted users (hover interaction)</li>
               <li>Content should be supplementary, not essential</li>
               <li>Consider keyboard users: content is also accessible on focus</li>
-              <li>Don't put critical actions inside HoverCard</li>
+              <li>Don&apos;t put critical actions inside HoverCard</li>
             </ul>
           </div>
 
