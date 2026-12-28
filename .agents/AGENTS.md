@@ -12,8 +12,8 @@ before writing Next.js code, and heed deprecation notices.
 
 This repository is built on Epic's web template and follows Epic's architecture;
 `.epic/profile.json` says so (profile `nextjs`) and names the template version.
-`examples/notes/` is one page written whole, every layer and its tests: copy its
-shape. It is not part of the application, and nothing imports it.
+`examples/notes/` is one page written whole, every layer and the tests worth
+having: copy its shape. It is not part of the application, and nothing imports it.
 
 **Four-layer architecture** with adjacent, one-way dependencies:
 

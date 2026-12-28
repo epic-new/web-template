@@ -14,7 +14,7 @@ const TREES = "{app,components,hooks,shared}";
 // and a page may be called "models" or "integrations" without being one.
 const layerFolder = (name) =>
   `(^|/)shared/${name}(/|$)|^(\\./)?(\\.\\./)+${name}(/|$)`;
-const fileKind = (kind) => `\\.${kind}(\\.[jt]sx?)?$`;
+const fileKind = (kind) => `\\.${kind}(\\.[cm]?[jt]sx?)?$`;
 
 const imports = {
   database: "^(@/|(\\.{1,2}/)+)db(/|$)|^drizzle-(orm|kit)(/|$)|^@libsql/",
@@ -23,7 +23,7 @@ const imports = {
   integrations: layerFolder("integrations"),
   policies: `${layerFolder("policies")}|${fileKind("policy")}`,
   services: `${layerFolder("services")}|${fileKind("service")}`,
-  actions: `${layerFolder("actions")}|${fileKind("action")}`,
+  actions: `${layerFolder("actions")}|${fileKind("action")}|(^|/)action-[^/]+$`,
   routes: "(^|/)route(\\.[jt]sx?)?$",
   presentation:
     "\\.(hook|query|mutation)(\\.[jt]sx?)?$|(^|/)use-[^/]+$|(^|/)state(\\.[jt]sx?)?$|^@/(components|hooks)/|^(\\.{1,2}/)+components/",
