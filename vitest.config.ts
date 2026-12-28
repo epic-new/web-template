@@ -37,6 +37,7 @@ export default defineConfig({
     ],
     exclude: [
       "**/node_modules/**",
+      "examples/**",
       "**/.worktrees/**",
       "**/dist/**",
       "**/.next/**",

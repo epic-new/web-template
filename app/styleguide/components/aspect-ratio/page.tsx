@@ -103,7 +103,7 @@ export default function AspectRatioPage() {
         <div className="prose prose-gray dark:prose-invert max-w-none">
           <p className="text-muted-foreground">
             The AspectRatio component constrains its children to a specific
-            width-to-height ratio. It's useful for images, videos, and any
+            width-to-height ratio. It&apos;s useful for images, videos, and any
             content that needs consistent proportions.
           </p>
           <p className="text-muted-foreground">

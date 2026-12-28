@@ -102,7 +102,7 @@ export default function SeparatorPage() {
           <p className="text-muted-foreground">
             The Separator component creates a visual divider between sections of
             content. It can be oriented horizontally or vertically and is built
-            on top of Base UI's Separator primitive.
+            on top of Base UI&apos;s Separator primitive.
           </p>
           <p className="text-muted-foreground">
             <strong>Use when:</strong> You need to visually separate content

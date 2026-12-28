@@ -111,7 +111,7 @@ export default function CollapsiblePage() {
         <div className="prose prose-gray dark:prose-invert max-w-none">
           <p className="text-muted-foreground">
             The Collapsible component provides expand/collapse functionality for
-            content sections. It's useful for progressive disclosure,
+            content sections. It&apos;s useful for progressive disclosure,
             accordions, and any UI where content should be hidden until the user
             requests it.
           </p>

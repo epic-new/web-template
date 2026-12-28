@@ -120,7 +120,7 @@ export default function SignInForm({ redirectURL }: { redirectURL: string }) {
             </span>
           </>
         ) : (
-          <span className="font-medium text-primary-foreground">SIGN IN</span>
+          <span className="font-medium uppercase text-primary-foreground">Sign in</span>
         )}
       </button>
     </form>

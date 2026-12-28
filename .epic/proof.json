@@ -1,0 +1,91 @@
+{
+  "example": "examples/notes",
+  "install": [
+    "bun install --frozen-lockfile"
+  ],
+  "setup": [
+    "bun run db:push",
+    "bun run db:seed"
+  ],
+  "start": "NEXT_PUBLIC_BASE_URL=http://localhost:$PORT bun run preview $PORT",
+  "env": {
+    "DATABASE_URL": "file:./db/databases/development.db",
+    "BETTER_AUTH_SECRET": "proof-only-secret-never-used-by-a-deployment",
+    "SEED_PASSWORD": "proof-only-password"
+  },
+  "checks": "bun run lint",
+  "tests": {
+    "run": "bun run test",
+    "break": {
+      "file": "app/(app)/notes/behaviors/delete-note/delete-note.service.ts",
+      "find": "NotePolicy.delete(actor, note)",
+      "replace": "true"
+    }
+  },
+  "app": {
+    "signIn": "/auth/signin",
+    "notes": "/notes",
+    "restricted": "/admin/users",
+    "signOutMenu": null,
+    "accounts": {
+      "owner": {
+        "email": "user-2@gmail.com",
+        "password": "proof-only-password"
+      },
+      "other": {
+        "email": "user-3@gmail.com",
+        "password": "proof-only-password"
+      },
+      "privileged": {
+        "email": "user-1@gmail.com",
+        "password": "proof-only-password"
+      }
+    }
+  },
+  "expireSessions": "bun -e \"import { Database } from 'bun:sqlite'; const db = new Database('db/databases/development.db'); db.run('PRAGMA busy_timeout = 5000'); db.run('UPDATE session SET expires_at = 1');\"",
+  "boundaries": [
+    {
+      "rule": "presentation-imports-service",
+      "file": "app/(app)/notes/behaviors/create-note/create-note.mutation.ts",
+      "insert": "import { CreateNote } from \"./create-note.service\";"
+    },
+    {
+      "rule": "presentation-imports-model",
+      "file": "app/(app)/notes/components/notes-list.tsx",
+      "after": "\"use client\";",
+      "insert": "import { NoteModel } from \"@/shared/models/note\";"
+    },
+    {
+      "rule": "controller-imports-model",
+      "file": "app/(app)/notes/behaviors/create-note/create-note.action.ts",
+      "after": "\"use server\";",
+      "insert": "import { NoteModel } from \"@/shared/models/note\";"
+    },
+    {
+      "rule": "controller-imports-policy",
+      "file": "app/(app)/notes/behaviors/delete-note/delete-note.action.ts",
+      "after": "\"use server\";",
+      "insert": "import { NotePolicy } from \"../../shared/policies/note.policy\";"
+    },
+    {
+      "rule": "service-imports-controller",
+      "file": "app/(app)/notes/behaviors/delete-note/delete-note.service.ts",
+      "insert": "import { deleteNote } from \"./delete-note.action\";"
+    },
+    {
+      "rule": "service-imports-database",
+      "file": "app/(app)/notes/behaviors/create-note/create-note.service.ts",
+      "insert": "import { db } from \"@/db\";"
+    },
+    {
+      "rule": "policy-imports-model",
+      "file": "app/(app)/notes/shared/policies/note.policy.ts",
+      "insert": "import { NoteModel } from \"@/shared/models/note\";"
+    },
+    {
+      "rule": "model-imports-service",
+      "file": "shared/models/note.ts",
+      "insert": "import { ListNotes } from \"@/app/(app)/notes/behaviors/list-notes/list-notes.service\";"
+    }
+  ]
+}

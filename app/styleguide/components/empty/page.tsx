@@ -111,14 +111,14 @@ export default function EmptyPage() {
       <Section id="overview" title="What it is">
         <div className="prose prose-gray dark:prose-invert max-w-none">
           <p className="text-muted-foreground">
-            The Empty component displays a centered message when there's no
+            The Empty component displays a centered message when there&apos;s no
             content to show. It provides a consistent pattern for empty states
             across your application with support for icons, titles, descriptions,
             and call-to-action buttons.
           </p>
           <p className="text-muted-foreground">
             <strong>Use when:</strong> A list or table has no items, search
-            returns no results, a user hasn't created any content yet, or
+            returns no results, a user hasn&apos;t created any content yet, or
             any section where content is expected but not present.
           </p>
         </div>
@@ -324,7 +324,7 @@ export default function EmptyPage() {
                 </EmptyMedia>
                 <EmptyTitle>No results found</EmptyTitle>
                 <EmptyDescription>
-                  Try adjusting your search or filter to find what you're
+                  Try adjusting your search or filter to find what you&apos;re
                   looking for.
                 </EmptyDescription>
               </EmptyHeader>

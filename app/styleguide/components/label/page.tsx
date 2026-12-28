@@ -263,7 +263,7 @@ export default function LabelPage() {
               <li>
                 Always use{' '}
                 <code className="rounded bg-muted px-1">htmlFor</code> to
-                associate with input's{' '}
+                associate with input&apos;s{' '}
                 <code className="rounded bg-muted px-1">id</code>
               </li>
               <li>

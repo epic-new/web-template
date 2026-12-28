@@ -108,7 +108,7 @@ export default function NativeSelectPage() {
         <div className="prose prose-gray dark:prose-invert max-w-none">
           <p className="text-muted-foreground">
             The NativeSelect component is a styled wrapper around the native
-            HTML <code>&lt;select&gt;</code> element. It uses the browser's
+            HTML <code>&lt;select&gt;</code> element. It uses the browser&apos;s
             native dropdown UI, which is beneficial for accessibility and mobile
             devices.
           </p>

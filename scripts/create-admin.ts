@@ -67,8 +67,8 @@ export async function createAdmin(input: CreateAdminInput): Promise<CreateAdminR
       success: true,
       magicLinkPath: magicLinkVerifyPath(record.identifier, callbackURL),
     };
-  } catch (err: any) {
-    return { success: false, error: err?.message || String(err) };
+  } catch (err: unknown) {
+    return { success: false, error: err instanceof Error ? err.message : String(err) };
   }
 }
 

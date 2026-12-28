@@ -103,7 +103,7 @@ export default function SpinnerPage() {
         <div className="prose prose-gray dark:prose-invert max-w-none">
           <p className="text-muted-foreground">
             The Spinner component displays an animated circular loading
-            indicator. It's built using the Lucide Loader2 icon with a
+            indicator. It&apos;s built using the Lucide Loader2 icon with a
             spinning animation.
           </p>
           <p className="text-muted-foreground">
@@ -286,7 +286,7 @@ export default function SpinnerPage() {
                 rotation animation
               </li>
               <li>
-                Built on Lucide's{' '}
+                Built on Lucide&apos;s{' '}
                 <code className="rounded bg-muted px-1">Loader2Icon</code>
               </li>
               <li>
@@ -317,7 +317,7 @@ export default function SpinnerPage() {
             </h4>
             <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-muted-foreground">
               <li>
-                Inherits color from parent's{' '}
+                Inherits color from parent&apos;s{' '}
                 <code className="rounded bg-muted px-1">color</code> property
               </li>
               <li>

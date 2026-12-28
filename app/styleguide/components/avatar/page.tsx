@@ -109,12 +109,12 @@ export default function AvatarPage() {
       <Section id="overview" title="What it is">
         <div className="prose prose-gray dark:prose-invert max-w-none">
           <p className="text-muted-foreground">
-            The Avatar component displays a user's profile image or initials
-            as a fallback. It's commonly used in user profiles, comments,
+            The Avatar component displays a user&apos;s profile image or initials
+            as a fallback. It&apos;s commonly used in user profiles, comments,
             navigation headers, and anywhere user identity needs to be displayed.
           </p>
           <p className="text-muted-foreground">
-            <strong>Use when:</strong> You need to display a user's profile
+            <strong>Use when:</strong> You need to display a user&apos;s profile
             picture, show user initials when no image is available, or create
             avatar groups for team displays.
           </p>
@@ -134,7 +134,7 @@ export default function AvatarPage() {
           <div className="rounded-lg border border-border p-4">
             <h4 className="font-medium text-foreground">AvatarImage</h4>
             <p className="mt-1 text-sm text-muted-foreground">
-              The image element that displays the user's photo. Automatically
+              The image element that displays the user&apos;s photo. Automatically
               hidden when the image fails to load.
             </p>
           </div>
@@ -411,7 +411,7 @@ export default function AvatarPage() {
               </li>
               <li>
                 Use <code className="rounded bg-muted px-1">AvatarGroupCount</code>{' '}
-                to show "+X" for additional users not displayed
+                to show &quot;+X&quot; for additional users not displayed
               </li>
               <li>
                 Component uses{' '}

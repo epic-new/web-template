@@ -699,7 +699,7 @@ export default function SheetPage() {
               </li>
               <li>
                 Set position with <code className="rounded bg-muted px-1">side</code> prop on SheetContent:
-                <code className="rounded bg-muted px-1 ml-1">"top" | "right" | "bottom" | "left"</code>
+                <code className="rounded bg-muted px-1 ml-1">&quot;top&quot; | &quot;right&quot; | &quot;bottom&quot; | &quot;left&quot;</code>
               </li>
               <li>
                 SheetContent includes close button by default; hide with{' '}

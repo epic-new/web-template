@@ -1,7 +1,8 @@
 import "server-only";
 
 import { getUser } from "@/lib/auth";
-import { z } from "zod";
+
+export { actionError } from "@/shared/actions/action-error";
 
 interface AdminUserActionContext {
   actor: {
@@ -30,11 +31,4 @@ export async function getAdminUserActionContext(): Promise<AdminUserActionContex
       impersonationCredential: session.impersonationCredential,
     },
   };
-}
-
-export function actionError(error: unknown, fallback: string): string {
-  if (error instanceof z.ZodError) {
-    return error.issues.map((issue) => issue.message).join(", ");
-  }
-  return error instanceof Error ? error.message : fallback;
 }

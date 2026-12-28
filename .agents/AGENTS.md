@@ -10,6 +10,11 @@ before writing Next.js code, and heed deprecation notices.
 
 ## Architecture
 
+This repository is built on Epic's web template and follows Epic's architecture;
+`.epic/profile.json` says so (profile `nextjs`) and names the template version.
+`examples/notes/` is one page written whole, every layer and the tests worth
+having: copy its shape. It is not part of the application, and nothing imports it.
+
 **Four-layer architecture** with adjacent, one-way dependencies:
 
 | Layer | Components | May Import | Must NOT Import |
@@ -165,7 +170,7 @@ await PostDB(db, schema, { users: [{ name: 'Alice' }] });
 
 ## Epic CLI
 
-When the user is planning a project, creating/managing issues, or building/reviewing issues with the `epic` command, use the **epic** skill (`epic:epic` during a build; in a session you start yourself — Claude Code, Codex, OpenCode or any agent that reads `~/.agents/skills` — the `epic` skill the CLI keeps there and, for Claude Code, in `~/.claude/skills`). If neither is available, the `epic` CLI is not installed on this machine: install it with `bun install -g @epicnew/cli`, then run `epic login` — that also installs the skill. This includes requests like "create a project", "generate a PRD", "break a PRD into issues", "plan an issue", "build an issue", or "review/merge an issue".
+When the user is planning a project, creating/managing issues, or building/reviewing issues with the `epic` command, use the **epic** skill (`epic:epic` during a build; in a session you start yourself — Claude Code, Codex, OpenCode or any agent that reads `~/.agents/skills` — the `epic` skill the CLI keeps there and, for Claude Code, in `~/.claude/skills`). If neither is available, the `epic` CLI is not installed on this machine: install it with `bun install -g @epicnew/epic-cli`, then run `epic login` — that also installs the skill. This includes requests like "create a project", "generate a PRD", "break a PRD into issues", "plan an issue", "build an issue", or "review/merge an issue".
 
 PRD and issue content lives in the Epic database. Do not look for, create, or
 maintain tracked `.epic/prds/*.md` or `.epic/issues/*.md` files, and do not use
